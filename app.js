@@ -1,6 +1,13 @@
-import {browserApi,tabReady} from './browser-api.js';
+import {browserApi,tabReady} from './browser-api.js?v=20261211-2';
 import {portrait,clock} from './art.js';
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+globalThis.addEventListener('archive-runtime-status',({detail})=>{
+ let status=$('#runtime-status');
+ if(!detail){status?.remove();return;}
+ const host=$('.boot')||$('.editor-actions');if(!host)return;
+ if(!status){status=document.createElement('p');status.id='runtime-status';status.className='small muted';status.setAttribute('role','status');host.insertAdjacentElement('afterend',status);}
+ status.textContent=detail;
+});
 let catalog,state,token,view='home',course='sql',current=null,selected=null,activeCharacter='shane',draftTimer,lastSave='',pending=Promise.resolve(),running=false,retrying=false;
 const localKey='mist-archive-drafts-v1';
 let drafts={}; try{drafts=JSON.parse(localStorage.getItem(localKey)||'{}')}catch{}
