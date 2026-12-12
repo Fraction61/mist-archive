@@ -15,7 +15,7 @@ async function initialize() {
   await new Promise((resolve,reject)=>py.FS.syncfs(true,e=>e?reject(e):resolve()));
   py.FS.mkdirTree('/app');
   await Promise.all(['browser_engine.py','browser_bridge.py','curriculum.py','sp_engine.py','story_engine.py','hidden_stories.json','runner.py','error_feedback.py'].map(async name=>{
-    const response=await fetch(new URL('engine/'+name,import.meta.url));
+    const response=await fetch(new URL('engine/'+name+'?v=20261212-1',import.meta.url),{cache:'no-store'});
     if(!response.ok)throw Error('课程文件加载失败：'+name);
     py.FS.writeFile('/app/'+name,await response.text());
   }));

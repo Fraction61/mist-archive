@@ -1,4 +1,4 @@
-import {browserApi,tabReady} from './browser-api.js?v=20261211-2';
+import {browserApi,tabReady} from './browser-api.js?v=20261212-1';
 import {portrait,clock} from './art.js';
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 globalThis.addEventListener('archive-runtime-status',({detail})=>{

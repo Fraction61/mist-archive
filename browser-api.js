@@ -8,7 +8,7 @@ function arm(job,phase){
   job.timer=setTimeout(()=>reset(running?'运行已停止：代码执行超过20秒，请检查循环。已保存的进度仍保留。':phase==='saving'?'保存进度超时，请刷新后检查最近一次存档。':'运行环境下载超时，请检查网络后重试。已保存的进度仍保留。'),running?RUN_TIMEOUT:DOWNLOAD_TIMEOUT);
 }
 function createWorker(){
-  worker=new Worker(new URL('./worker.js?v=20261211-2',import.meta.url),{type:'module'});
+  worker=new Worker(new URL('./worker.js?v=20261212-1',import.meta.url),{type:'module'});
   worker.onmessage=({data})=>{
     const job=pending.get(data.id);if(!job)return;
     if(data.phase||data.loading||data.running){
