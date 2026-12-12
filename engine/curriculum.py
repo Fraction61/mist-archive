@@ -139,6 +139,17 @@ for b in BRANCHES:
  if b.get('explain') is None: item['explain']=base['explain']+'\n变式要求是在相同结果之外，练习另一种思考或实现方式。请读清本关额外约束。'
  if b['id']=='b08': item['hints']=b['hints']+[base['answer']+'\n# 另外填写至少40字研究反思：信号时点、交易成本、模型限制。']
  LESSONS.append(item)
+# Teach database structure and maintenance before the query chapters.
+# Keep lesson IDs stable so existing saves still refer to the same lessons.
+_sql_module_order = [6, 7, 0, 1, 2, 3, 4, 5]
+_sql_modules = COURSES[0]['modules'][:]
+COURSES[0]['modules'] = [_sql_modules[i] for i in _sql_module_order]
+_sql_module_map = {old: new for new, old in enumerate(_sql_module_order)}
+for _lesson in LESSONS:
+ if _lesson['course'] == 'sql':
+  _lesson['module'] = _sql_module_map[_lesson['module']]
+_sql_main = sorted((x for x in LESSONS if x['course'] == 'sql' and not x.get('branch')), key=lambda x: x['module'])
+LESSONS[:] = _sql_main + [x for x in LESSONS if x['course'] != 'sql' or x.get('branch')]
 INDEX={x['id']:x for x in LESSONS}
 
 SCHEMA={
