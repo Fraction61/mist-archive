@@ -1,4 +1,4 @@
-import {setDownloadReporter} from './runtime-download.js?v=20261211-2';
+import {setDownloadReporter} from './runtime-download.js?v=20261215-1';
 let py, ready, chain=Promise.resolve();
 let activeId;
 setDownloadReporter((name,bytes,backup)=>postMessage({id:activeId,phase:'loading',message:backup?'下载较慢，正在尝试备用下载源……':'正在下载运行文件 '+name+(bytes?' · 已收到 '+(bytes/1048576).toFixed(1)+' MB':'……')}));
@@ -14,8 +14,8 @@ async function initialize() {
   py.FS.mkdirTree('/data');py.FS.mount(py.FS.filesystems.IDBFS,{},'/data');
   await new Promise((resolve,reject)=>py.FS.syncfs(true,e=>e?reject(e):resolve()));
   py.FS.mkdirTree('/app');
-  await Promise.all(['browser_engine.py','browser_bridge.py','curriculum.py','sp_engine.py','story_engine.py','hidden_stories.json','runner.py','error_feedback.py'].map(async name=>{
-    const response=await fetch(new URL('engine/'+name+'?v=20261212-1',import.meta.url),{cache:'no-store'});
+  await Promise.all(['browser_engine.py','browser_bridge.py','curriculum.py','database_practice.py','sp_engine.py','story_engine.py','hidden_stories.json','runner.py','error_feedback.py'].map(async name=>{
+    const response=await fetch(new URL('engine/'+name+'?v=20261215-1',import.meta.url),{cache:'no-store'});
     if(!response.ok)throw Error('课程文件加载失败：'+name);
     py.FS.writeFile('/app/'+name,await response.text());
   }));

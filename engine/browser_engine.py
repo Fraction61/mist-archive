@@ -55,6 +55,9 @@ def lesson_public(l):
     out['sample']=l.get('cases',[{}])[0].get('env',{})
     out['formulaDetail']=FORMULAS.get(l.get('formula'))
     out['entry']=entry(l['id']); out['schema']=SCHEMA if l['kind']=='sql' else None
+    if l.get('mode')=='database':
+        from database_practice import lesson_schema
+        out['schema']=lesson_schema(l)
     out['engine']='真实 MySQL '+NATIVE.version if l['kind']=='sql' and NATIVE.supports(l) else 'SQLite 兼容练习 · MySQL 新版查询语法' if l['kind']=='sql' and NATIVE.ready else 'SQLite 兼容练习 · 非 MySQL 服务'
     return out
 def snapshot():
@@ -85,6 +88,9 @@ def same(a,b):
     if isinstance(a,(list,tuple)) and isinstance(b,(list,tuple)): return len(a)==len(b) and all(same(x,y) for x,y in zip(a,b))
     return a==b
 def _grade_sql(l,code):
+    if l.get("mode")=="database":
+        from database_practice import evaluate
+        return evaluate(l,code)
     if NATIVE.supports(l): return NATIVE.evaluate(l,code,same)
     clean=re.sub(r'--[^\n]*','',code).strip()
     if len(clean)>12000 or not re.match(r'^(SELECT|WITH)\b',clean,re.I): return {'ok':False,'message':'本关只需要一条 SELECT 或 WITH 查询。'}
